@@ -1,9 +1,17 @@
 # Prostat Kanserinde Mikroarray Gen Ekspresyon Analizi (GSE200879)
 
 İstanbul Topkapı Üniversitesi • Mühendislik ve Doğa Bilimleri Fakültesi • Yazılım Mühendisliği  
-**Ders:** FET407 – Biyoinformatiğe Giriş (Güz Dönemi) • **Grup 15**
+**Ders:** FET407 – Biyoinformatiğe Giriş (Güz Dönemi) • **Öğretim Elemanı:** Dr. Öğr. Üyesi Mahsa Torkamanian Afshar
 
 Bu proje, NCBI Gene Expression Omnibus (GEO) veri tabanından alınan **GSE200879** prostat kanseri mikroarray veri seti üzerinde tümör ve normal prostat dokuları arasındaki gen ekspresyon farklarını (DEG), görselleştirmeleri ve protein-protein etkileşim ağını incelemektedir.
+
+### Grup Üyeleri
+
+| Grup No | Öğrenci No | Adı Soyadı |
+| :---: | :---: | :--- |
+| **15** | `22040301100` | MOHAMAD HUSSEIN |
+| **15** | `22040301167` | MOHAMAD HADDAD |
+| **15** | `23040301040` | İLHAN YANMAZ |
 
 ---
 
@@ -14,22 +22,26 @@ Bu proje, NCBI Gene Expression Omnibus (GEO) veri tabanından alınan **GSE20087
 | **Kanser Türü** | Prostat Kanseri (*Homo sapiens*) |
 | **GEO Erişim No** | [`GSE200879`](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE200879) |
 | **Platform** | `GPL32170` – Affymetrix Human Transcriptome Array 2.0 (16.202 prob seti) |
-| **Örnekler (137 GSM)** | **Tumor:** 128 örnek (115 primer tümör + 13 hormona dirençli) \| **Normal:** 9 sağlıklı prostat dokusu |
+| **Örnekler (137 GSM)** | **Tumor:** 128 örnek (115 primer tümör + 13 hormona dirençli) • **Normal:** 9 sağlıklı prostat dokusu |
 | **İstatistiksel Yöntem** | NCBI GEO2R (`limma` moderated t-test, Benjamini-Hochberg FDR düzeltmesi) |
-| **Karşılaştırma ve Eşik** | `Tumor vs Normal` (`Tümör − Normal`) \| `adj.P.Val < 0.05` ve `|log2FC| ≥ 1` |
+| **Karşılaştırma ve Eşik** | `Tumor vs Normal` (`Tümör − Normal`) • `adj.P.Val < 0.05` ve `log2FC ≥ +1` veya `log2FC ≤ −1` |
 | **Anlamlı Gen Sayısı** | 538 anlamlı prob seti (118 artan, 420 azalan) → **482 benzersiz gen** (94 artan, 388 azalan) |
 
 ---
 
 ## 2. Grafikler
 
-| Boxplot (Normalizasyon Kontrolü) | PCA (Temel Bileşen Analizi) |
-| :---: | :---: |
-| ![Boxplot](boxplot.png) | ![PCA](pca.png) |
+### 2.1 Boxplot (Normalizasyon Kontrolü)
+![Boxplot](boxplot.png)
 
-| Volcano Plot (Değişim ve Anlamlılık) | Heatmap (En Önemli 10 Gen) |
-| :---: | :---: |
-| ![Volcano Plot](volcano.jpg) | ![Heatmap](heatmap.png) |
+### 2.2 PCA (Temel Bileşen Analizi)
+![PCA](pca.png)
+
+### 2.3 Volcano Plot (Değişim ve Anlamlılık)
+![Volcano Plot](volcano.jpg)
+
+### 2.4 Heatmap (En Önemli 10 Gen)
+![Heatmap](heatmap.png)
 
 ---
 
@@ -62,11 +74,9 @@ Seçilen 10 protein arasında doğrudan etkileşim gözlenmemiş (`0` etkileşim
 
 ## 5. Proje Dosyaları ve Yeniden Çalıştırma
 
+* [FET407_Final_Raporu_GSE200879.pdf](FET407_Final_Raporu_GSE200879.pdf) — Final proje raporu (PDF, tarayıcıdan doğrudan okunabilir)
 * `FET407_Final_Raporu_GSE200879.docx` — Final proje raporu (Word)
 * `FET407_Final_Sunumu_Grup15_GSE200879.pptx` — 11 slaytlık grup sunumu (PowerPoint)
-* `generate_plots.py` — `GSE200879_series_matrix.txt.gz` üzerinden `pca.png` ve `heatmap.png` üretir
-* `build_report.py` — Word raporunu üretir
-* `build_presentation.py` — PowerPoint sunumunu üretir
 
 ```bash
 python -m venv .venv
