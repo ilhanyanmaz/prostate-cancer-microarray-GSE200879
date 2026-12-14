@@ -1,0 +1,16 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Office temporary lock files
+~$*.docx
+~$*.pptx
+
+# OS and log artifacts
+.DS_Store
+Thumbs.db
+*.log
